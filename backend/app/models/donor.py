@@ -1,5 +1,5 @@
 
-from sqlalchemy import Column, Integer, String, Boolean, DateTime, ForeignKey
+from sqlalchemy import Column, Integer, String, Boolean, DateTime, ForeignKey, Date
 from sqlalchemy.sql import func
 from geoalchemy2 import Geography
 
@@ -21,6 +21,8 @@ class DonorProfile(Base):
     blood_group = Column(String(3), nullable=False)
 
     is_available = Column(Boolean, default=True)
+
+    last_donation_date = Column(Date, nullable=True)
 
     location = Column(
         Geography(geometry_type="POINT", srid=4326),
