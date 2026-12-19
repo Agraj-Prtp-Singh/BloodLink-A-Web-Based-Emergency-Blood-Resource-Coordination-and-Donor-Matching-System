@@ -1,6 +1,6 @@
-
 from app.db.session import engine, Base
-from app.models import User
+
+from app.models import User, DonorProfile
 
 
 def init_db():
